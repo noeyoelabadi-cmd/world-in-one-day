@@ -3,19 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The World in One Day</title>
+<title>The World in One Day — one day of world news, one picture</title>
+<meta name="description" content="Pick a date and get a one-page poster of that day's world news: 40 verified stories, a map, region and source tags, and a visible date check. No login, no paywall.">
+<meta property="og:title" content="The World in One Day">
+<meta property="og:description" content="One day of world news, one picture. 40 stories, a map, and a date check you can see.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="posters/2026-12-05.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
+<header class="masthead">
+  <p class="kicker">Built for Merry Shipmas · 12–19 Dec 2026</p>
   <h1>The World in One Day</h1>
   <p class="tagline">One day of world news, one picture.</p>
-  <p>Pick a date and get a one-page poster of that day's world news —
-     40 stories, a map, region &amp; source tags, and a visible date check.
-     Download it as a PNG or share it to X.</p>
-  <p class="soon">Opens at Merry Shipmas kickoff — Saturday 12 Dec 2026.</p>
-  <!-- TODO (kickoff): date picker, poster view, gallery, share-to-X button -->
+  <p class="lede">Pick a date. Get a one-page poster of that day — <strong>40 verified stories</strong>,
+  a world map, region &amp; source tags on every story, and a <strong>DATE CHECK</strong> strip so you can
+  see every story really is from that day. Download the PNG or share it. No login, no paywall.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#poster">See a poster</a>
+    <a class="btn" href="#how">How it works</a>
+  </div>
+</header>
+
+<main>
+  <section id="poster" class="poster-section">
+    <h2>Example poster — Saturday 5 December 2026 (UTC)</h2>
+    <p class="note">From our archive. Every poster is generated once per date and cached,
+    so the same date always shows the same checked edition.</p>
+    <figure>
+      <img id="poster-img" src="posters/2026-12-05.png" width="1024" height="1024"
+           alt="The World in One Day poster for 5 December 2026: 40 dated world-news stories in coloured sections with a world map and a DATE CHECK strip.">
+      <figcaption id="poster-caption">Edition of 5 December 2026 (UTC) · 40 stories · every story dated that day</figcaption>
+    </figure>
+    <div class="cta-row">
+      <a class="btn primary" id="download-btn" href="posters/2026-12-05.png" download>Download PNG</a>
+      <a class="btn" id="share-btn" target="_blank" rel="noopener"
+         href="https://twitter.com/intent/tweet?text=One%20day%20of%20world%20news%2C%20one%20picture.%20The%20World%20in%20One%20Day%3A%2040%20verified%20stories%2C%20a%20map%2C%20and%20a%20date%20check%20you%20can%20see.&amp;url=https%3A%2F%2Fzaenulhusen8-bit.github.io%2Fworld-in-one-day%2F">Share to X</a>
+      <button class="btn" id="copy-btn" type="button">Copy link</button>
+    </div>
+    <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="picker-section">
+    <h2>Pick a date</h2>
+    <p class="note">Live generation opens during Shipmas week (v1 target: 15 Dec).
+    Until then, dates already in the archive open instantly.</p>
+    <form id="date-form">
+      <label for="date-input">Edition date (UTC)</label>
+      <input type="date" id="date-input" value="2026-12-05" min="2026-11-01" max="2026-12-19">
+      <button class="btn primary" type="submit">Open poster</button>
+    </form>
+    <p class="status" id="date-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick a date.</strong> One edition per day, in UTC — no timezone games.</li>
+      <li><strong>We gather that day's news.</strong> 38–42 stories, each tagged with its region,
+      its source, and a confidence label: OFFICIAL, REPORTED, or CLAIM.</li>
+      <li><strong>It passes two audits before it ships.</strong> A mechanical audit (counts, dates,
+      dedupe, source tags) and a real pixel audit — the poster is read at small size,
+      the way people actually see it.</li>
+      <li><strong>You get one picture.</strong> Download it, share it, argue about it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Why a date check?</h2>
+    <p>News feeds mix today with last week and call it “latest”. Every poster here carries a
+    visible DATE CHECK strip and names its source on every story, so a stale or unsourced
+    story can't hide. If a story isn't from the edition date, it doesn't go on the poster.</p>
+  </section>
 </main>
+
+<footer>
+  <p>The World in One Day — built in the open for
+  <a href="https://luma.com/26pn0mh3">Merry Shipmas</a> (NERDCONF), 12–19 Dec 2026.
+  Source: <a href="https://github.com/zaenulhusen8-bit/world-in-one-day">github.com/zaenulhusen8-bit/world-in-one-day</a></p>
+  <p class="note">All artwork drawn — no photographs. Posters are generated once per date and cached.</p>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>

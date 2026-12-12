@@ -5,7 +5,9 @@
 Pick a date → get a one-page poster of that day's world news (40 stories, a map, region & source tags, a visible DATE CHECK) → download the PNG or share it to X.
 
 Built for **Merry Shipmas** (NERDCONF), 12–19 Dec 2026.
-Status: skeleton prepared 8 Dec 2026 — the build starts at kickoff, Sat 12 Dec 08:00 WIB.
+Status: Day 1 (12 Dec 2026) — landing page live with the 5 Dec 2026 archive poster, download/share, and an archive date picker. Live generation is the Day-2 pipeline; v1 target 15 Dec.
+
+Live: https://zaenulhusen8-bit.github.io/world-in-one-day/
 
 ## How it will work
 
