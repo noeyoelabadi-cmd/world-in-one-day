@@ -1,57 +1,143 @@
 // The World in One Day — front end.
-// Day 1 (12 Dec 2026): archive poster live, download/share/copy, date picker
-// that opens archived editions. Live generation lands in the v1 pipeline
-// (target 15 Dec); generation runs once per date and is cached in posters/.
+// Day 2 (13 Dec 2026): date -> poster as a service over the archive.
+// The edition manifest (posters.json) is the pipeline's output index: one
+// entry per generated, audited edition, cached forever. Picking a date with
+// an edition opens it instantly (deep-linkable as ?date=YYYY-MM-DD); picking
+// a date without one says so honestly — we never invent a poster.
+// Live generation for new dates lands with v1 (target 15 Dec).
 "use strict";
 
-// Archive index: one entry per generated edition. The pipeline appends here.
-const ARCHIVE = {
-  "2026-12-05": "Saturday 5 December 2026 (UTC)",
-};
+// Embedded fallback so the page still works if posters.json cannot load.
+let EDITIONS = [
+  { date: "2026-12-05", label: "Saturday 5 December 2026 (UTC)", stories: 40, file: "posters/2026-12-05.png" },
+  { date: "2026-12-04", label: "Friday 4 December 2026 (UTC)", stories: 40, file: "posters/2026-12-04.png" },
+];
 
 const img = document.getElementById("poster-img");
+const heading = document.getElementById("poster-heading");
 const caption = document.getElementById("poster-caption");
 const downloadBtn = document.getElementById("download-btn");
+const shareBtn = document.getElementById("share-btn");
+const dateInput = document.getElementById("date-input");
 const dateStatus = document.getElementById("date-status");
+const archiveList = document.getElementById("archive-list");
 
-function showPoster(date) {
-  const src = "posters/" + date + ".png";
-  img.src = src;
-  img.alt = "The World in One Day poster for " + ARCHIVE[date] +
-    ": dated world-news stories in coloured sections with a world map and a DATE CHECK strip.";
-  caption.textContent = "Edition of " + ARCHIVE[date] + " · every story dated that day";
-  downloadBtn.href = src;
+let currentDate = null;
+
+function editionFor(date) {
+  return EDITIONS.find((e) => e.date === date) || null;
+}
+
+function pageUrlFor(date) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("date", date);
+  url.hash = "";
+  return url.toString();
+}
+
+function showPoster(date, options) {
+  const edition = editionFor(date);
+  if (!edition) return false;
+  currentDate = date;
+  img.src = edition.file;
+  img.alt = "The World in One Day poster for " + edition.label +
+    ": " + edition.stories + " dated world-news stories in coloured sections with a world map and a DATE CHECK strip.";
+  heading.textContent = "Edition — " + edition.label;
+  caption.textContent = "Edition of " + edition.label + " · " + edition.stories +
+    " stories · every story dated that day";
+  downloadBtn.href = edition.file;
+  downloadBtn.setAttribute("download", "world-in-one-day-" + date + ".png");
+  shareBtn.href = "https://twitter.com/intent/tweet?text=" +
+    encodeURIComponent("One day of world news, one picture — " + edition.label +
+      ". The World in One Day: " + edition.stories +
+      " verified stories, a map, and a date check you can see.") +
+    "&url=" + encodeURIComponent(pageUrlFor(date));
+  dateInput.value = date;
   dateStatus.textContent = "";
-  document.getElementById("poster").scrollIntoView({ behavior: "smooth" });
+  document.title = "The World in One Day — " + edition.label;
+  if (!options || options.push !== false) {
+    window.history.replaceState(null, "", pageUrlFor(date));
+  }
+  renderArchive();
+  return true;
+}
+
+function renderArchive() {
+  archiveList.innerHTML = "";
+  const sorted = [...EDITIONS].sort((a, b) => b.date.localeCompare(a.date));
+  for (const edition of sorted) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (edition.date === currentDate ? " chip-active" : "");
+    btn.setAttribute("aria-pressed", edition.date === currentDate ? "true" : "false");
+    btn.textContent = edition.label.replace(" (UTC)", "") + " · " + edition.stories + " stories";
+    btn.addEventListener("click", () => {
+      showPoster(edition.date);
+      document.getElementById("poster").scrollIntoView({ behavior: "smooth" });
+    });
+    archiveList.appendChild(btn);
+  }
+}
+
+function honestStatus(date) {
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const available = [...EDITIONS].sort((a, b) => b.date.localeCompare(a.date))
+    .map((e) => e.date).join(", ");
+  if (date > todayUtc) {
+    return "No edition for " + date + " yet — that day hasn't happened (UTC). " +
+      "Editions available now: " + available + ".";
+  }
+  if (date === todayUtc) {
+    return "Today's edition (" + date + " UTC) is not published yet — a day is only " +
+      "posterised once it can be date-checked in full. Editions available now: " + available + ".";
+  }
+  return "No edition for " + date + " — it hasn't been generated, and we don't invent posters. " +
+    "Live generation opens with v1 (target 15 Dec). Editions available now: " + available + ".";
 }
 
 document.getElementById("date-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const date = document.getElementById("date-input").value;
+  const date = dateInput.value;
   if (!date) {
     dateStatus.textContent = "Pick a date first.";
     return;
   }
-  if (ARCHIVE[date]) {
-    showPoster(date);
-  } else {
-    dateStatus.textContent =
-      "No edition for " + date + " yet — live generation opens during Shipmas week (v1 target 15 Dec). " +
-      "The 5 Dec archive edition above shows the format.";
+  if (!showPoster(date)) {
+    dateStatus.textContent = honestStatus(date);
+    return;
   }
+  document.getElementById("poster").scrollIntoView({ behavior: "smooth" });
 });
-
-const shareBtn = document.getElementById("share-btn");
-shareBtn.href = "https://twitter.com/intent/tweet?text=" +
-  encodeURIComponent("One day of world news, one picture. The World in One Day: 40 verified stories, a map, and a date check you can see.") +
-  "&url=" + encodeURIComponent(window.location.href);
 
 document.getElementById("copy-btn").addEventListener("click", async () => {
   const status = document.getElementById("copy-status");
   try {
-    await navigator.clipboard.writeText(window.location.href);
-    status.textContent = "Link copied.";
+    await navigator.clipboard.writeText(pageUrlFor(currentDate || EDITIONS[0].date));
+    status.textContent = "Link copied — it opens this edition.";
   } catch {
     status.textContent = "Copy failed — the link is in your address bar.";
   }
 });
+
+async function init() {
+  try {
+    const res = await fetch("posters.json", { cache: "no-cache" });
+    if (res.ok) {
+      const data = await res.json();
+      const editions = (data.editions || []).filter((e) => e.status === "available" && e.date && e.file);
+      if (editions.length) EDITIONS = editions;
+    }
+  } catch {
+    // Embedded fallback above stays in charge.
+  }
+  const requested = new URLSearchParams(window.location.search).get("date");
+  const latest = [...EDITIONS].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (requested && editionFor(requested)) {
+    showPoster(requested, { push: false });
+  } else {
+    showPoster(latest.date, { push: false });
+    if (requested) dateStatus.textContent = honestStatus(requested);
+  }
+}
+
+init();

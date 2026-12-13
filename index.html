@@ -8,7 +8,8 @@
 <meta property="og:title" content="The World in One Day">
 <meta property="og:description" content="One day of world news, one picture. 40 stories, a map, and a date check you can see.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="posters/2026-12-05.png">
+<meta property="og:image" content="https://noeyoelabadi-cmd.github.io/world-in-one-day/posters/2026-12-05.png">
+<meta property="og:url" content="https://noeyoelabadi-cmd.github.io/world-in-one-day/">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +28,7 @@
 
 <main>
   <section id="poster" class="poster-section">
-    <h2>Example poster — Saturday 5 December 2026 (UTC)</h2>
+    <h2 id="poster-heading">Edition — Saturday 5 December 2026 (UTC)</h2>
     <p class="note">From our archive. Every poster is generated once per date and cached,
     so the same date always shows the same checked edition.</p>
     <figure>
@@ -38,7 +39,7 @@
     <div class="cta-row">
       <a class="btn primary" id="download-btn" href="posters/2026-12-05.png" download>Download PNG</a>
       <a class="btn" id="share-btn" target="_blank" rel="noopener"
-         href="https://twitter.com/intent/tweet?text=One%20day%20of%20world%20news%2C%20one%20picture.%20The%20World%20in%20One%20Day%3A%2040%20verified%20stories%2C%20a%20map%2C%20and%20a%20date%20check%20you%20can%20see.&amp;url=https%3A%2F%2Fzaenulhusen8-bit.github.io%2Fworld-in-one-day%2F">Share to X</a>
+         href="https://twitter.com/intent/tweet?text=One%20day%20of%20world%20news%2C%20one%20picture.%20The%20World%20in%20One%20Day%3A%2040%20verified%20stories%2C%20a%20map%2C%20and%20a%20date%20check%20you%20can%20see.&amp;url=https%3A%2F%2Fnoeyoelabadi-cmd.github.io%2Fworld-in-one-day%2F">Share to X</a>
       <button class="btn" id="copy-btn" type="button">Copy link</button>
     </div>
     <p class="status" id="copy-status" role="status" aria-live="polite"></p>
@@ -46,8 +47,10 @@
 
   <section class="picker-section">
     <h2>Pick a date</h2>
-    <p class="note">Live generation opens during Shipmas week (v1 target: 15 Dec).
-    Until then, dates already in the archive open instantly.</p>
+    <p class="note">Editions already generated open instantly, each with its own link
+    (<code>?date=YYYY-MM-DD</code>). A date with no edition says so honestly — we never
+    invent a poster. Live generation for new dates opens with v1 (target: 15 Dec).</p>
+    <div id="archive-list" class="archive-list" aria-label="Available editions"></div>
     <form id="date-form">
       <label for="date-input">Edition date (UTC)</label>
       <input type="date" id="date-input" value="2026-12-05" min="2026-11-01" max="2026-12-19">
@@ -80,7 +83,7 @@
 <footer>
   <p>The World in One Day — built in the open for
   <a href="https://luma.com/26pn0mh3">Merry Shipmas</a> (NERDCONF), 12–19 Dec 2026.
-  Source: <a href="https://github.com/zaenulhusen8-bit/world-in-one-day">github.com/zaenulhusen8-bit/world-in-one-day</a></p>
+  Source: <a href="https://github.com/noeyoelabadi-cmd/world-in-one-day">github.com/noeyoelabadi-cmd/world-in-one-day</a></p>
   <p class="note">All artwork drawn — no photographs. Posters are generated once per date and cached.</p>
 </footer>
 <script src="app.js"></script>

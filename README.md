@@ -5,9 +5,9 @@
 Pick a date → get a one-page poster of that day's world news (40 stories, a map, region & source tags, a visible DATE CHECK) → download the PNG or share it to X.
 
 Built for **Merry Shipmas** (NERDCONF), 12–19 Dec 2026.
-Status: Day 1 (12 Dec 2026) — landing page live with the 5 Dec 2026 archive poster, download/share, and an archive date picker. Live generation is the Day-2 pipeline; v1 target 15 Dec.
+Status: Day 2 (13 Dec 2026) — date → poster service live over the archive: pick a date (or open `?date=YYYY-MM-DD`), the edition opens instantly with download/share/copy-link for that date; a date with no edition says so honestly instead of inventing a poster. Editions live: 4 + 5 Dec 2026 (40 stories each). Live generation for new dates is v1, target 15 Dec.
 
-Live: https://zaenulhusen8-bit.github.io/world-in-one-day/
+Live: https://noeyoelabadi-cmd.github.io/world-in-one-day/
 
 ## How it will work
 
@@ -21,3 +21,5 @@ Live: https://zaenulhusen8-bit.github.io/world-in-one-day/
 - `index.html` — landing page, date picker, poster view, share/download buttons
 - `styles.css`, `app.js` — front end
 - `posters/` — the poster archive, one PNG per date
+- `posters.json` — edition manifest, the pipeline's output index (the page reads it; embedded fallback in `app.js`)
+- `tools/check_archive.py` — mechanical archive audit (dates, 38-42 story band, PNG presence/size); run before publishing an edition, alongside a human pixel audit
