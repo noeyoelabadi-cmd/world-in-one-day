@@ -21,6 +21,7 @@ const shareBtn = document.getElementById("share-btn");
 const dateInput = document.getElementById("date-input");
 const dateStatus = document.getElementById("date-status");
 const archiveList = document.getElementById("archive-list");
+const galleryList = document.getElementById("gallery-list");
 
 let currentDate = null;
 
@@ -33,6 +34,11 @@ function pageUrlFor(date) {
   url.searchParams.set("date", date);
   url.hash = "";
   return url.toString();
+}
+
+function scrollToPoster() {
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  document.getElementById("poster").scrollIntoView({ behavior });
 }
 
 function showPoster(date, options) {
@@ -64,6 +70,7 @@ function showPoster(date, options) {
 
 function renderArchive() {
   archiveList.innerHTML = "";
+  galleryList.innerHTML = "";
   const sorted = [...EDITIONS].sort((a, b) => b.date.localeCompare(a.date));
   for (const edition of sorted) {
     const btn = document.createElement("button");
@@ -73,9 +80,38 @@ function renderArchive() {
     btn.textContent = edition.label.replace(" (UTC)", "") + " · " + edition.stories + " stories";
     btn.addEventListener("click", () => {
       showPoster(edition.date);
-      document.getElementById("poster").scrollIntoView({ behavior: "smooth" });
+      scrollToPoster();
     });
     archiveList.appendChild(btn);
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "edition-card" + (edition.date === currentDate ? " edition-card-active" : "");
+    card.setAttribute("aria-pressed", edition.date === currentDate ? "true" : "false");
+    card.setAttribute("aria-label", edition.label.replace(" (UTC)", "") + ", " + edition.stories + " stories");
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = edition.file;
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    thumbnail.width = 1024;
+    thumbnail.height = 1024;
+
+    const details = document.createElement("span");
+    details.className = "edition-card-details";
+    const date = document.createElement("span");
+    date.className = "edition-card-date";
+    date.textContent = edition.label.replace(" (UTC)", "");
+    const count = document.createElement("span");
+    count.className = "edition-card-count";
+    count.textContent = edition.stories + " stories";
+    details.append(date, count);
+    card.append(thumbnail, details);
+    card.addEventListener("click", () => {
+      showPoster(edition.date);
+      scrollToPoster();
+    });
+    galleryList.appendChild(card);
   }
 }
 
@@ -106,7 +142,7 @@ document.getElementById("date-form").addEventListener("submit", (event) => {
     dateStatus.textContent = honestStatus(date);
     return;
   }
-  document.getElementById("poster").scrollIntoView({ behavior: "smooth" });
+  scrollToPoster();
 });
 
 document.getElementById("copy-btn").addEventListener("click", async () => {
