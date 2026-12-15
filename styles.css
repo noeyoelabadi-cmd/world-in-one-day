@@ -10,7 +10,12 @@ body {
 }
 .masthead, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 .masthead { text-align: center; padding-top: 7vh; border-bottom: 3px double var(--ink); padding-bottom: 1.8em; }
-.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--accent); font-weight: bold; }
+.kicker { font-size: .92rem; color: var(--accent); font-weight: bold; }
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: .6em 1em; z-index: 10; }
+.skip-link:focus-visible { left: 12px; top: 12px; }
+section[id] { scroll-margin-top: 16px; }
+button, a, input { touch-action: manipulation; }
+h1, h2 { text-wrap: balance; }
 h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.2rem, 7vw, 3.4rem); margin: .1em 0; line-height: 1.05; letter-spacing: -.035em; }
 .tagline { font-style: italic; font-size: 1.3rem; color: var(--muted); margin: .2em 0 .8em; }
 .lede { font-size: 1.08rem; max-width: 620px; margin: 0 auto; }

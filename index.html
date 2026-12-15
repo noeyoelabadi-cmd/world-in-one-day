@@ -4,22 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The World in One Day — one day of world news, one picture</title>
-<meta name="description" content="Pick a date and get a one-page poster of that day's world news: 40 verified stories, a map, region and source tags, and a visible date check. No login, no paywall.">
+<meta name="description" content="Pick a date and get a one-page poster of that day's world news: 40 stories, region and source tags on every story, and a visible date check. No login, no paywall.">
 <meta property="og:title" content="The World in One Day">
-<meta property="og:description" content="One day of world news, one picture. 40 stories, a map, and a date check you can see.">
+<meta property="og:description" content="One day of world news, one picture. 40 stories, a source on every story, and a date check you can see.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://noeyoelabadi-cmd.github.io/world-in-one-day/posters/2026-12-05.png">
+<meta property="og:image" content="https://noeyoelabadi-cmd.github.io/world-in-one-day/posters/2026-12-14.png">
 <meta property="og:url" content="https://noeyoelabadi-cmd.github.io/world-in-one-day/">
+<meta name="theme-color" content="#faf7f0">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#poster">Skip to the poster</a>
 <header class="masthead">
-  <p class="kicker">Built for Merry Shipmas · 12–19 Dec 2026</p>
+  <p class="kicker">Built for Merry Shipmas, 12–19 Dec 2026</p>
   <h1>The World in One Day</h1>
   <p class="tagline">One day of world news, one picture.</p>
-  <p class="lede">Pick a date. Get a one-page poster of that day — <strong>40 verified stories</strong>,
-  a world map, region &amp; source tags on every story, and a <strong>DATE CHECK</strong> strip so you can
-  see every story really is from that day. Download the PNG or share it. No login, no paywall.</p>
+  <p class="lede">Pick a date. Get a one-page poster of that day — <strong>40 stories</strong>,
+  region &amp; source tags on every story, and a <strong>DATE CHECK</strong> strip so you can
+  see every story really is from that day. A new edition is generated each morning
+  for the UTC day that just ended. Download the PNG or share it. No login, no paywall.</p>
   <div class="cta-row">
     <a class="btn primary" href="#poster">See a poster</a>
     <a class="btn" href="#how">How it works</a>
@@ -29,18 +32,18 @@
 <main>
   <section id="poster" class="poster-section">
     <p class="date-check-stamp" aria-label="Date checked edition">DATE CHECK <span>Daily edition</span></p>
-    <h2 id="poster-heading">Edition — Saturday 5 December 2026 (UTC)</h2>
-    <p class="note">From our archive. Every poster is generated once per date and cached,
-    so the same date always shows the same checked edition.</p>
+    <h2 id="poster-heading">Edition — Monday 14 December 2026 (UTC)</h2>
+    <p class="note">The latest edition, generated this morning. Every poster is made once per date
+    and cached, so the same date always shows the same checked edition.</p>
     <figure>
-      <img id="poster-img" src="posters/2026-12-05.png" width="1024" height="1024"
-           alt="The World in One Day poster for 5 December 2026: 40 dated world-news stories in coloured sections with a world map and a DATE CHECK strip.">
-      <figcaption id="poster-caption">Edition of 5 December 2026 (UTC) · 40 stories · every story dated that day</figcaption>
+      <img id="poster-img" src="posters/2026-12-14.png" width="1024" height="1024"
+           alt="The World in One Day poster for Monday 14 December 2026 (UTC): 40 dated world-news stories with region and source tags and a DATE CHECK strip." fetchpriority="high">
+      <figcaption id="poster-caption">Edition of Monday 14 December 2026 (UTC) · 40 stories · every story dated that day</figcaption>
     </figure>
     <div class="cta-row">
-      <a class="btn primary" id="download-btn" href="posters/2026-12-05.png" download>Download PNG</a>
+      <a class="btn primary" id="download-btn" href="posters/2026-12-14.png" download>Download PNG</a>
       <a class="btn" id="share-btn" target="_blank" rel="noopener"
-         href="https://twitter.com/intent/tweet?text=One%20day%20of%20world%20news%2C%20one%20picture.%20The%20World%20in%20One%20Day%3A%2040%20verified%20stories%2C%20a%20map%2C%20and%20a%20date%20check%20you%20can%20see.&amp;url=https%3A%2F%2Fnoeyoelabadi-cmd.github.io%2Fworld-in-one-day%2F">Share to X</a>
+         href="https://twitter.com/intent/tweet?text=One%20day%20of%20world%20news%2C%20one%20picture.%20The%20World%20in%20One%20Day%3A%2040%20stories%2C%20a%20source%20on%20every%20story%2C%20and%20a%20date%20check%20you%20can%20see.&amp;url=https%3A%2F%2Fnoeyoelabadi-cmd.github.io%2Fworld-in-one-day%2F">Share to X</a>
       <button class="btn" id="copy-btn" type="button">Copy link</button>
     </div>
     <p class="status" id="copy-status" role="status" aria-live="polite"></p>
@@ -55,12 +58,13 @@
   <section class="picker-section">
     <h2>Pick a date</h2>
     <p class="note">Editions already generated open instantly, each with its own link
-    (<code>?date=YYYY-MM-DD</code>). A date with no edition says so honestly — we never
-    invent a poster. Live generation for new dates opens with v1 (target: 15 Dec).</p>
+    (<code>?date=YYYY-MM-DD</code>). A new edition is generated each morning for the
+    UTC day that just ended, then date-checked before it ships. A date with no
+    edition says so honestly — we never invent a poster.</p>
     <div id="archive-list" class="archive-list" aria-label="Available editions"></div>
     <form id="date-form">
       <label for="date-input">Edition date (UTC)</label>
-      <input type="date" id="date-input" value="2026-12-05" min="2026-11-01" max="2026-12-19">
+      <input type="date" id="date-input" name="date" autocomplete="off" value="2026-12-14" min="2026-11-01" max="2026-12-19">
       <button class="btn primary" type="submit">Open poster</button>
     </form>
     <p class="status" id="date-status" role="status" aria-live="polite"></p>

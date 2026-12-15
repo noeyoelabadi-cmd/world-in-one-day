@@ -4,11 +4,13 @@
 // entry per generated, audited edition, cached forever. Picking a date with
 // an edition opens it instantly (deep-linkable as ?date=YYYY-MM-DD); picking
 // a date without one says so honestly — we never invent a poster.
-// Live generation for new dates lands with v1 (target 15 Dec).
+// v1 (15 Dec 2026): a new edition is generated each morning for the UTC
+// day that just ended; the latest edition shows automatically on load.
 "use strict";
 
 // Embedded fallback so the page still works if posters.json cannot load.
 let EDITIONS = [
+  { date: "2026-12-14", label: "Monday 14 December 2026 (UTC)", stories: 40, file: "posters/2026-12-14.png" },
   { date: "2026-12-05", label: "Saturday 5 December 2026 (UTC)", stories: 40, file: "posters/2026-12-05.png" },
   { date: "2026-12-04", label: "Friday 4 December 2026 (UTC)", stories: 40, file: "posters/2026-12-04.png" },
 ];
@@ -47,7 +49,7 @@ function showPoster(date, options) {
   currentDate = date;
   img.src = edition.file;
   img.alt = "The World in One Day poster for " + edition.label +
-    ": " + edition.stories + " dated world-news stories in coloured sections with a world map and a DATE CHECK strip.";
+    ": " + edition.stories + " dated world-news stories with region and source tags and a DATE CHECK strip.";
   heading.textContent = "Edition — " + edition.label;
   caption.textContent = "Edition of " + edition.label + " · " + edition.stories +
     " stories · every story dated that day";
@@ -56,7 +58,7 @@ function showPoster(date, options) {
   shareBtn.href = "https://twitter.com/intent/tweet?text=" +
     encodeURIComponent("One day of world news, one picture — " + edition.label +
       ". The World in One Day: " + edition.stories +
-      " verified stories, a map, and a date check you can see.") +
+      " stories, a source on every story, and a date check you can see.") +
     "&url=" + encodeURIComponent(pageUrlFor(date));
   dateInput.value = date;
   dateStatus.textContent = "";
@@ -128,7 +130,8 @@ function honestStatus(date) {
       "posterised once it can be date-checked in full. Editions available now: " + available + ".";
   }
   return "No edition for " + date + " — it hasn't been generated, and we don't invent posters. " +
-    "Live generation opens with v1 (target 15 Dec). Editions available now: " + available + ".";
+    "A new edition is generated each morning for the UTC day that just ended. " +
+    "Editions available now: " + available + ".";
 }
 
 document.getElementById("date-form").addEventListener("submit", (event) => {
