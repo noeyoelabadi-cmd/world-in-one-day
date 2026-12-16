@@ -10,6 +10,7 @@
 
 // Embedded fallback so the page still works if posters.json cannot load.
 let EDITIONS = [
+  { date: "2026-12-15", label: "Tuesday 15 December 2026 (UTC)", stories: 41, file: "posters/2026-12-15.png" },
   { date: "2026-12-14", label: "Monday 14 December 2026 (UTC)", stories: 40, file: "posters/2026-12-14.png" },
   { date: "2026-12-05", label: "Saturday 5 December 2026 (UTC)", stories: 40, file: "posters/2026-12-05.png" },
   { date: "2026-12-04", label: "Friday 4 December 2026 (UTC)", stories: 40, file: "posters/2026-12-04.png" },
