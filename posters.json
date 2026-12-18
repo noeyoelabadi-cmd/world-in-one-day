@@ -1,6 +1,13 @@
 {
     "editions": [
         {
+            "date": "2026-12-17",
+            "file": "posters/2026-12-17.png",
+            "label": "Thursday 17 December 2026 (UTC)",
+            "status": "available",
+            "stories": 40
+        },
+        {
             "date": "2026-12-16",
             "file": "posters/2026-12-16.png",
             "label": "Wednesday 16 December 2026 (UTC)",
